@@ -10,7 +10,6 @@ Secondary goals mattered as much as the headline one:
 
 - Keep the system serviceable by one person with ordinary tools.
 - Document the system well enough that a future owner or electrician can understand it without me in the room.
-- Keep rated equipment specifications clearly separated from unrecorded operating figures rather than estimating performance.
 
 ## Build choices and why
 
@@ -40,7 +39,6 @@ Measured daily production and outage records are omitted here rather than estima
 1. **Constraints shape the build.** Zero export sounded like a limitation. In practice it removed a whole class of utility interaction problems and forced clean decisions about what the system is for.
 2. **Match storage to essential loads, not just panel wattage.** Evaluating an off-the-shelf kit from what must stay powered during an outage keeps battery capacity and array output aligned with real household needs.
 3. **Documentation is part of the build, not an afterthought.** A system only I understand is a liability to everyone who touches it after me. The written record is what turns a personal project into an asset.
-4. **Separate rated specs from unrecorded operating figures.** Nameplate capacities come directly from the equipment and the supplier's one-line diagram; when measured production or outage logs are not published, omitting them is better than guessing.
 
 ## Why this is in an AI adoption and enablement portfolio
 
