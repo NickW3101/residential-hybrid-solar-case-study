@@ -1,29 +1,35 @@
 # Case Study: 17.6 kW Residential Solar and Storage System
 
-A residential system I built from the supplier's one-line diagram, installed at a family residence in North Texas: 17.6 kilowatts DC of solar, an EG4 18kPV hybrid inverter, and a 14 kilowatt-hour lithium iron phosphate battery bank, configured as a grid-interactive hybrid with zero export. A private residential installation.
+17.6 kilowatts DC of solar, an EG4 18kPV hybrid inverter, and a 14 kilowatt-hour lithium iron phosphate battery bank. I built this private installation at a family residence in North Texas from the supplier’s one-line diagram. It uses the grid and is set up for zero export.
+
+## How I document work for the next person
+
+Write down the constraints, the decisions, and the reasons for them. Build to those notes. Label what was verified and make clear where estimates went unrecorded. Leave instructions the next person can use to run the system on their own. The same steps help teams run AI workflows on their own.
 
 ## The problem
 
-The goal was resilience without giving up the grid. The home needed to ride through utility outages with essential loads running, cut daytime grid purchases when the sun was available, and do it under a hard constraint: the system must never export power to the grid. Zero export rules out the simplest grid-tied configurations and shapes every other choice in the build.
+The system had to keep essential loads running during outages and cut daytime grid purchases when the sun was out. It had to stay connected to the grid and never export power. That requirement ruled out the simplest grid-tied setups and shaped every other build choice.
 
-Secondary goals mattered as much as the headline one:
+Service and documentation mattered just as much.
 
 - Keep the system serviceable by one person with ordinary tools.
 - Document the system well enough that a future owner or electrician can understand it without me in the room.
 
 ## Build choices and why
 
-**Hybrid inverter, grid-interactive, zero export.** The EG4 18kPV is a hybrid inverter rated at 12 kilowatts AC output: it manages solar input, battery charge and discharge, and the grid connection in one unit. Configured for zero export, it uses the grid as a backstop and a charging source when needed, but it never pushes power back onto utility lines. That single setting is what makes the architecture safe to operate without an export agreement, and it is the reason the system is a hybrid rather than either a plain grid-tied array or a stand-alone build. It is not a stand-alone system: the grid connection is present and used, just never fed.
+**Hybrid inverter, grid-interactive, zero export.** The EG4 18kPV is rated at 12 kilowatts AC output. It manages solar input, battery charging and discharging, and the grid connection in one unit. The inverter uses the grid for backup and battery charging when needed. The zero-export setting keeps the system from sending power onto utility lines and is what lets the system operate safely without an export agreement. The system is a grid-interactive hybrid because it uses the grid alongside solar and battery power without exporting.
 
-**Battery chemistry: lithium iron phosphate.** The bank is lithium iron phosphate (LiFePO4). The deciding factors were cycle life, thermal stability, and tolerance for deep daily discharge. For a bank that cycles every day rather than sitting in reserve for rare outages, cycle life dominates the lifetime cost math, and LiFePO4 wins that comparison against other lithium chemistries and against lead-acid by a wide margin.
+**Lithium iron phosphate battery bank.** I chose LiFePO4 for cycle life, thermal stability, and tolerance for deep daily discharge. This bank cycles every day. Cycle life drives lifetime cost for that use, and LiFePO4 came out well ahead of other lithium chemistries and lead-acid in that comparison.
 
 **Installed battery bank specifications.** Following the supplier's one-line diagram, the installed bank is 14 kilowatt-hours at 48 volts and 280 amp-hours. That installed storage capacity carries essential household loads through evening use and short grid outages, with the hybrid inverter recharging the bank when solar generation returns.
 
-**Installed array specifications.** Following the supplier's one-line diagram, the installed array is 17.6 kilowatts DC: 47 modules of 375 watts each, split between 24 ground-mounted modules and 23 roof-mounted modules. Paired with the 12 kilowatt AC hybrid inverter, the array serves daytime household loads and recharges the 14 kilowatt-hour battery bank under zero-export control.
+**Installed array specifications.** Following the supplier's one-line diagram, the installed array is 17.6 kilowatts DC. It has 47 modules rated at 375 watts each, with 24 on the ground and 23 on the roof. Paired with the 12 kilowatt AC hybrid inverter, the array serves daytime household loads and recharges the 14 kilowatt-hour battery bank under zero-export control.
 
 ## The build
 
-I built the system from the supplier's one-line diagram: array layout, inverter configuration, battery bank assembly and wiring, and the zero-export settings that govern how the pieces interact. The build sequence followed the documentation habit I use in every technical project: decide, write the decision down with its reason, then build to the note. When a field change was necessary, the note changed the same day, so the written record and the physical system never drifted apart.
+I used the supplier’s one-line diagram for the array layout, inverter configuration, battery bank assembly and wiring, and the zero-export settings that govern how the equipment works together.
+
+On every technical project, I write down each decision and why I made it, then build to the notes. When something changed in the field, I updated the notes the same day so they matched what I built.
 
 ## What it does day to day
 
@@ -32,14 +38,10 @@ I built the system from the supplier's one-line diagram: array layout, inverter 
 - During a grid outage, the inverter islands the backed-up loads and runs them from panels and battery. The grid connection contributes nothing until service returns, and the system never exports, in any mode.
 - Charging can also come from the grid when weather threatens and the bank needs topping off before a storm.
 
-Measured daily production and outage records are omitted here rather than estimated.
+I left out the measured daily production and outage records. This write-up gives no estimates for either.
 
 ## Lessons
 
-1. **Constraints shape the build.** Zero export sounded like a limitation. In practice it removed a whole class of utility interaction problems and forced clean decisions about what the system is for.
-2. **Match storage to essential loads, not just panel wattage.** Evaluating an off-the-shelf kit from what must stay powered during an outage keeps battery capacity and array output aligned with real household needs.
-3. **Documentation is part of the build, not an afterthought.** A system only I understand is a liability to everyone who touches it after me. The written record is what turns a personal project into an asset.
-
-## Why this is in an AI adoption and enablement portfolio
-
-The transferable skill is not solar. It is the pattern: take a system with real constraints, document decisions and the reasons behind them, build to the document, keep verified specifications distinct from unrecorded estimates, and write the whole thing so the next person can run it without the builder. That is the same pattern that makes AI workflows survive contact with a real team: explicit process, written rationale, honest boundaries, and handover-ready documentation.
+1. **Decide what the system has to do.** Zero export initially sounded limiting. It eliminated problems tied to sending power to the utility and made me decide what the system needed to cover.
+2. **Start with what has to stay on.** When evaluating an off-the-shelf kit, use the essential loads during an outage to check battery capacity and panel output against what the household needs.
+3. **Write it down while you build.** Keep a record the next owner or electrician can work from. If I’m the only one who understands the system, the next person has to figure it out on their own.
