@@ -17,9 +17,9 @@ Service and documentation mattered just as much.
 
 ## Build choices and why
 
-**Hybrid inverter, grid-interactive, zero export.** The EG4 18kPV is rated at 12 kilowatts AC output. It manages solar input, battery charging and discharging, and the grid connection in one unit. The inverter uses the grid for backup and battery charging when needed. The zero-export setting keeps the system from sending power onto utility lines and is what lets the system operate safely without an export agreement. The system is a grid-interactive hybrid because it uses the grid alongside solar and battery power without exporting.
+**Hybrid inverter, grid-interactive, zero export.** The EG4 18kPV is rated at 12 kilowatts AC output. It manages solar input, battery charging and discharging, and the grid connection in one unit. The inverter uses the grid for backup and battery charging when needed. The zero-export setting is the inverter's operating mode: it keeps the system from sending power onto utility lines. The system is a grid-interactive hybrid because it uses the grid alongside solar and battery power without exporting.
 
-**Lithium iron phosphate battery bank.** I chose LiFePO4 for cycle life, thermal stability, and tolerance for deep daily discharge. This bank cycles every day. Cycle life drives lifetime cost for that use, and LiFePO4 came out well ahead of other lithium chemistries and lead-acid in that comparison.
+**Lithium iron phosphate battery bank.** I chose LiFePO4 for cycle life, thermal stability, and tolerance for deep daily discharge. The bank is set up for daily cycling. Cycle life drives lifetime cost for that use, and LiFePO4 came out well ahead of other lithium chemistries and lead-acid in that comparison.
 
 **Installed battery bank specifications.** Following the supplier's one-line diagram, the installed bank is 14 kilowatt-hours at 48 volts and 280 amp-hours. That installed storage capacity carries essential household loads through evening use and short grid outages, with the hybrid inverter recharging the bank when solar generation returns.
 
@@ -35,7 +35,7 @@ On every technical project, I write down each decision and why I made it, then b
 
 - On a normal sunny day, solar runs the home first and charges the bank with the surplus. The grid idles as a backstop.
 - In the evening and overnight, the home draws from the bank, reducing grid purchases.
-- During a grid outage, the inverter islands the backed-up loads and runs them from panels and battery. The grid connection contributes nothing until service returns, and the system never exports, in any mode.
+- During a grid outage, the inverter islands the backed-up loads and runs them from panels and battery. The grid connection contributes nothing until service returns, and the system stays in zero-export mode throughout.
 - Charging can also come from the grid when weather threatens and the bank needs topping off before a storm.
 
 I left out the measured daily production and outage records. This write-up gives no estimates for either.
